@@ -9,6 +9,7 @@ import android.media.AudioFormat
 import android.media.AudioManager
 import android.media.AudioTrack
 import android.media.MediaPlayer
+import android.media.audiofx.DynamicsProcessing
 import android.media.audiofx.LoudnessEnhancer
 import android.net.Uri
 import android.os.Build
@@ -28,6 +29,7 @@ class AlarmAudioEngine(private val context: Context) {
     private var streamThread: Thread? = null
     private var mediaPlayer: MediaPlayer? = null
     private var loudnessEnhancer: LoudnessEnhancer? = null
+    private var dynamicsProcessing: DynamicsProcessing? = null
     private var focusRequest: AudioFocusRequest? = null
     private var volumeObserver: ContentObserver? = null
 
@@ -94,6 +96,14 @@ class AlarmAudioEngine(private val context: Context) {
         isVolumeLocked = false
         requestAlarmAudioFocus()
 
+        savedAlarmVolume = runCatching {
+            audioManager.getStreamVolume(AudioManager.STREAM_ALARM)
+        }.getOrNull()
+        runCatching {
+            val maxVol = audioManager.getStreamMaxVolume(AudioManager.STREAM_ALARM)
+            audioManager.setStreamVolume(AudioManager.STREAM_ALARM, maxVol, 0)
+        }
+
         val startedCustom = if (!customAudioUri.isNullOrBlank()) {
             tryStartCustomAudio(customAudioUri, boostLevel, forceSpeaker, sirenType)
         } else {
@@ -126,6 +136,9 @@ class AlarmAudioEngine(private val context: Context) {
 
         runCatching { loudnessEnhancer?.release() }
         loudnessEnhancer = null
+
+        runCatching { dynamicsProcessing?.release() }
+        dynamicsProcessing = null
 
         val thread = streamThread
         streamThread = null
@@ -194,20 +207,20 @@ class AlarmAudioEngine(private val context: Context) {
         forceSpeaker: Boolean
     ) {
         val samples = SirenSynthesizer.generateLoopPcm16(sirenType)
-        val pcmBytes = SirenSynthesizer.pcm16ToByteArray(samples)
+        val pcmBytes = SirenSynthesizer.monoToStereoByteArray(samples)
 
         val format = AudioFormat.Builder()
             .setEncoding(AudioFormat.ENCODING_PCM_16BIT)
             .setSampleRate(SirenSynthesizer.SAMPLE_RATE)
-            .setChannelMask(AudioFormat.CHANNEL_OUT_MONO)
+            .setChannelMask(AudioFormat.CHANNEL_OUT_STEREO)
             .build()
 
         val minBuf = AudioTrack.getMinBufferSize(
             SirenSynthesizer.SAMPLE_RATE,
-            AudioFormat.CHANNEL_OUT_MONO,
+            AudioFormat.CHANNEL_OUT_STEREO,
             AudioFormat.ENCODING_PCM_16BIT
-        ).coerceAtLeast(8_192)
-        val bufferSize = maxOf(minBuf * 2, 16_384)
+        ).coerceAtLeast(16_384)
+        val bufferSize = maxOf(minBuf * 2, 32_768)
 
         val track = AudioTrack.Builder()
             .setAudioAttributes(alarmAudioAttributes())
@@ -229,7 +242,7 @@ class AlarmAudioEngine(private val context: Context) {
         audioTrack = track
 
         val loopThread = Thread({
-            val chunkBytes = 8_192
+            val chunkBytes = 16_384
             var offset = 0
             while (isActive && !Thread.currentThread().isInterrupted) {
                 val len = minOf(chunkBytes, pcmBytes.size - offset)
@@ -290,12 +303,54 @@ class AlarmAudioEngine(private val context: Context) {
     }
 
     private fun attachLoudnessBoost(audioSessionId: Int, boost: BoostLevel) {
-        if (boost.gainMillibels <= 0) return
-        runCatching {
-            loudnessEnhancer?.release()
-            loudnessEnhancer = LoudnessEnhancer(audioSessionId).apply {
-                setTargetGain(boost.gainMillibels)
-                enabled = true
+        if (boost.gainMillibels > 0) {
+            runCatching {
+                loudnessEnhancer?.release()
+                loudnessEnhancer = LoudnessEnhancer(audioSessionId).apply {
+                    setTargetGain(boost.gainMillibels)
+                    enabled = true
+                }
+            }
+        }
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P && boost.preGainDb > 0f) {
+            runCatching {
+                dynamicsProcessing?.release()
+                val postEq = DynamicsProcessing.Eq(true, true, 3).apply {
+                    // Boost Samsung speaker resonance band (800 Hz - 3.8 kHz)
+                    setBand(0, DynamicsProcessing.EqBand(true, 800f, 2f))
+                    setBand(1, DynamicsProcessing.EqBand(true, 3_800f, boost.presenceEqDb))
+                    setBand(2, DynamicsProcessing.EqBand(true, 20_000f, 4f))
+                }
+                val limiter = DynamicsProcessing.Limiter(
+                    true,
+                    true,
+                    0,
+                    1.0f,
+                    40.0f,
+                    10.0f,
+                    -0.5f,
+                    8.0f
+                )
+                val config = DynamicsProcessing.Config.Builder(
+                    DynamicsProcessing.VARIANT_FAVOR_FREQUENCY_RESOLUTION,
+                    2,
+                    false,
+                    0,
+                    false,
+                    0,
+                    true,
+                    3,
+                    true
+                )
+                    .setInputGainAllChannelsTo(boost.preGainDb)
+                    .setPostEqAllChannelsTo(postEq)
+                    .setLimiterAllChannelsTo(limiter)
+                    .build()
+
+                dynamicsProcessing = DynamicsProcessing(0, audioSessionId, config).apply {
+                    enabled = true
+                }
             }
         }
     }

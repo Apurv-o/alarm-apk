@@ -4,6 +4,7 @@ import org.json.JSONArray
 import org.json.JSONObject
 
 enum class SirenType(val displayName: String) {
+    OVERDRIVE_SIREN("Overdrive Air-Raid (Max SPL)"),
     NUCLEAR_SIREN("Nuclear Raid Siren"),
     KLAXON_HORN("Industrial Klaxon"),
     PIEZO_BUZZER("Shrill Piezo Buzzer"),
@@ -12,18 +13,24 @@ enum class SirenType(val displayName: String) {
 
     companion object {
         fun fromName(value: String?): SirenType =
-            entries.firstOrNull { it.name == value } ?: KLAXON_HORN
+            entries.firstOrNull { it.name == value } ?: OVERDRIVE_SIREN
     }
 }
 
-enum class BoostLevel(val label: String, val gainMillibels: Int) {
-    STANDARD("Standard (0 dB)", 0),
-    HIGH("High (+10 dB)", 1000),
-    EXTREME("MAX (+18 dB)", 1800);
+enum class BoostLevel(
+    val label: String,
+    val gainMillibels: Int,
+    val preGainDb: Float,
+    val presenceEqDb: Float
+) {
+    STANDARD("Standard (+6 dB)", 600, 3f, 2f),
+    HIGH("Loud (+16 dB)", 1600, 8f, 5f),
+    EXTREME("Extreme (+24 dB)", 2400, 12f, 8f),
+    OVERDRIVE("OVERDRIVE (+32 dB)", 3200, 16f, 10f);
 
     companion object {
         fun fromName(value: String?): BoostLevel =
-            entries.firstOrNull { it.name == value } ?: EXTREME
+            entries.firstOrNull { it.name == value } ?: OVERDRIVE
     }
 }
 
@@ -75,10 +82,10 @@ data class AlarmItem(
     val label: String = "Heavy-Sleeper Alarm",
     val enabled: Boolean = true,
     val repeatDays: Set<Int> = emptySet(),
-    val sirenType: SirenType = SirenType.KLAXON_HORN,
+    val sirenType: SirenType = SirenType.OVERDRIVE_SIREN,
     val customAudioUri: String? = null,
     val customAudioName: String? = null,
-    val boostLevel: BoostLevel = BoostLevel.EXTREME,
+    val boostLevel: BoostLevel = BoostLevel.OVERDRIVE,
     val forceMaxVolume: Boolean = true,
     val forceSpeaker: Boolean = true,
     val flashlightStrobe: Boolean = true,

@@ -33,8 +33,8 @@ class AlarmRepository(context: Context) {
                     Calendar.THURSDAY,
                     Calendar.FRIDAY
                 ),
-                sirenType = SirenType.KLAXON_HORN,
-                boostLevel = BoostLevel.EXTREME,
+                sirenType = SirenType.OVERDRIVE_SIREN,
+                boostLevel = BoostLevel.OVERDRIVE,
                 forceMaxVolume = true,
                 forceSpeaker = true,
                 flashlightStrobe = true,

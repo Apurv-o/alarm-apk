@@ -207,7 +207,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="14dp"
-                        android:text="LoudnessEnhancer Digital Boost"
+                        android:text="Overdrive Boost (LoudnessEnhancer + EQ/Limiter)"
                         android:textColor="@color/text_primary"
                         android:textSize="13sp"
                         android:textStyle="bold" />

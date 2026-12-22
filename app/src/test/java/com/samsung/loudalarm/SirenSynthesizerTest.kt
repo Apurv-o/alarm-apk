@@ -10,7 +10,7 @@ import kotlin.math.abs
 class SirenSynthesizerTest {
 
     @Test
-    fun allSirenTypesGenerateLoudBoundedPcm16Loops() {
+    fun allSirenTypesGenerateHighDensityStereoAndMonoPcm16Loops() {
         SirenType.entries.forEach { siren ->
             val samples = SirenSynthesizer.generateLoopPcm16(siren)
             assertTrue("${siren.name} must contain at least 1s of audio", samples.size >= SirenSynthesizer.SAMPLE_RATE)
@@ -23,11 +23,14 @@ class SirenSynthesizerTest {
                 energySum += s.toDouble() * s.toDouble()
             }
             val rms = kotlin.math.sqrt(energySum / samples.size)
-            assertTrue("${siren.name} peak amplitude should be high ($maxAbs)", maxAbs > 20_000)
-            assertTrue("${siren.name} RMS energy should be high ($rms)", rms > 8_000.0)
+            assertTrue("${siren.name} peak amplitude should be near full scale ($maxAbs)", maxAbs > 30_000)
+            assertTrue("${siren.name} RMS energy should be ultra-high ($rms)", rms > 14_000.0)
 
-            val bytes = SirenSynthesizer.pcm16ToByteArray(samples)
-            assertEquals(samples.size * 2, bytes.size)
+            val monoBytes = SirenSynthesizer.pcm16ToByteArray(samples)
+            assertEquals(samples.size * 2, monoBytes.size)
+
+            val stereoBytes = SirenSynthesizer.monoToStereoByteArray(samples)
+            assertEquals(samples.size * 4, stereoBytes.size)
         }
     }
 }

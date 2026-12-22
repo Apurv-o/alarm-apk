@@ -37,10 +37,10 @@ class AlarmEditActivity : AppCompatActivity() {
     private var selectedHour = 6
     private var selectedMinute = 30
     private val selectedDays = mutableSetOf<Int>()
-    private var selectedSiren = SirenType.KLAXON_HORN
+    private var selectedSiren = SirenType.OVERDRIVE_SIREN
     private var customAudioUri: String? = null
     private var customAudioName: String? = null
-    private var selectedBoost = BoostLevel.EXTREME
+    private var selectedBoost = BoostLevel.OVERDRIVE
     private var selectedChallenge = ChallengeType.MATH
     private var selectedDifficulty = ChallengeDifficulty.MEDIUM
     private var selectedSnooze = SnoozePolicy.NO_SNOOZE

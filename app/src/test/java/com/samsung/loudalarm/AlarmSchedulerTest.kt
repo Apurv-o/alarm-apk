@@ -74,7 +74,7 @@ class AlarmSchedulerTest {
             sirenType = SirenType.CHAOS_CYCLE,
             customAudioUri = "content://media/audio/42",
             customAudioName = "siren.mp3",
-            boostLevel = BoostLevel.EXTREME,
+            boostLevel = BoostLevel.OVERDRIVE,
             forceMaxVolume = true,
             forceSpeaker = true,
             flashlightStrobe = false,
