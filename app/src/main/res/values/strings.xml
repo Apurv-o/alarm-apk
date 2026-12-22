@@ -2,6 +2,7 @@
 <resources>
     <string name="app_name">ThunderWake Alarm</string>
     <string name="app_subtitle">Heavy-Sleeper Samsung Loud Alarm</string>
+    <string name="made_by_credit">Made by Apurv</string>
     <string name="channel_alarm_name">Ultra-Loud Alarms</string>
     <string name="channel_alarm_desc">Critical high-volume wake-up alarms and lockscreen alerts</string>
     <string name="no_alarms_title">No Loud Alarms Set</string>
