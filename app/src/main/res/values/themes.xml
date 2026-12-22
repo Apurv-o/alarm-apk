@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.LoudAlarmSamsung" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">@color/crimson_primary</item>
+        <item name="colorOnPrimary">@color/text_primary</item>
+        <item name="colorSecondary">@color/amber_accent</item>
+        <item name="colorOnSecondary">@color/bg_obsidian</item>
+        <item name="android:colorBackground">@color/bg_obsidian</item>
+        <item name="android:windowBackground">@color/bg_obsidian</item>
+        <item name="colorSurface">@color/surface_card</item>
+        <item name="colorOnSurface">@color/text_primary</item>
+        <item name="android:statusBarColor">@color/bg_obsidian</item>
+        <item name="android:navigationBarColor">@color/bg_obsidian</item>
+    </style>
+
+    <style name="Theme.LoudAlarmRing" parent="Theme.LoudAlarmSamsung">
+        <item name="android:windowBackground">@null</item>
+        <item name="android:statusBarColor">@color/ring_bg_dark</item>
+        <item name="android:navigationBarColor">@color/ring_bg_dark</item>
+        <item name="android:windowShowWallpaper">false</item>
+    </style>
+
+    <style name="KeypadButton" parent="Widget.Material3.Button.TonalButton">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:layout_margin">4dp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:minHeight">44dp</item>
+        <item name="android:textSize">22sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="backgroundTint">@color/surface_elevated</item>
+        <item name="cornerRadius">14dp</item>
+    </style>
+</resources>

@@ -1,0 +1,19 @@
+# Gradle / Android build outputs
+.gradle/
+build/
+app/build/
+captures/
+.cxx/
+
+# Local IDE & SDK paths
+*.iml
+.idea/
+local.properties
+
+# Release signing secrets (never commit private keystore/passwords)
+keystore.jks
+keystore.properties
+
+# OS / temp files
+.DS_Store
+Thumbs.db

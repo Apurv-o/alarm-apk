@@ -1,0 +1,253 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/rootRingLayout"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/ring_bg_dark"
+    android:keepScreenOn="true"
+    android:orientation="vertical"
+    android:paddingHorizontal="18dp"
+    android:paddingVertical="18dp">
+
+    <!-- Status Badge Row -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/tvRingBadges"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_pill_crimson"
+            android:paddingHorizontal="14dp"
+            android:paddingVertical="6dp"
+            android:text="VOLUME LOCKED 100% • NO SNOOZE"
+            android:textColor="@color/text_primary"
+            android:textSize="11sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <!-- Clock & Label -->
+    <TextView
+        android:id="@+id/tvRingTime"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:gravity="center"
+        android:text="06:30 AM"
+        android:textColor="@color/text_primary"
+        android:textSize="48sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/tvRingLabel"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:text="WAKE UP NOW!"
+        android:textColor="@color/amber_accent"
+        android:textSize="18sp"
+        android:textStyle="bold" />
+
+    <!-- Challenge Container -->
+    <com.google.android.material.card.MaterialCardView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="14dp"
+        android:layout_weight="1"
+        app:cardBackgroundColor="@color/surface_card"
+        app:cardCornerRadius="22dp"
+        app:strokeColor="@color/crimson_primary"
+        app:strokeWidth="2dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:id="@+id/tvChallengeStep"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="CHALLENGE 1 OF 3"
+                android:textColor="@color/crimson_primary"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+
+            <!-- MATH UI -->
+            <LinearLayout
+                android:id="@+id/layoutMathChallenge"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/tvMathQuestion"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:gravity="center"
+                    android:text="27 × 4 + 19 = ?"
+                    android:textColor="@color/text_primary"
+                    android:textSize="32sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvMathInput"
+                    android:layout_width="match_parent"
+                    android:layout_height="56dp"
+                    android:layout_marginTop="10dp"
+                    android:background="@drawable/bg_box_elevated"
+                    android:gravity="center"
+                    android:hint="Enter answer"
+                    android:textColor="@color/amber_accent"
+                    android:textColorHint="@color/text_muted"
+                    android:textSize="28sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvMathFeedback"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:gravity="center"
+                    android:text=""
+                    android:textColor="@color/crimson_primary"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+
+                <!-- Oversized Keypad for Sleepy Fingers -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_marginTop="6dp"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:orientation="vertical">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="0dp"
+                        android:layout_weight="1"
+                        android:orientation="horizontal">
+                        <com.google.android.material.button.MaterialButton android:id="@+id/key1" style="@style/KeypadButton" android:layout_weight="1" android:text="1" />
+                        <com.google.android.material.button.MaterialButton android:id="@+id/key2" style="@style/KeypadButton" android:layout_weight="1" android:text="2" />
+                        <com.google.android.material.button.MaterialButton android:id="@+id/key3" style="@style/KeypadButton" android:layout_weight="1" android:text="3" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="0dp"
+                        android:layout_weight="1"
+                        android:orientation="horizontal">
+                        <com.google.android.material.button.MaterialButton android:id="@+id/key4" style="@style/KeypadButton" android:layout_weight="1" android:text="4" />
+                        <com.google.android.material.button.MaterialButton android:id="@+id/key5" style="@style/KeypadButton" android:layout_weight="1" android:text="5" />
+                        <com.google.android.material.button.MaterialButton android:id="@+id/key6" style="@style/KeypadButton" android:layout_weight="1" android:text="6" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="0dp"
+                        android:layout_weight="1"
+                        android:orientation="horizontal">
+                        <com.google.android.material.button.MaterialButton android:id="@+id/key7" style="@style/KeypadButton" android:layout_weight="1" android:text="7" />
+                        <com.google.android.material.button.MaterialButton android:id="@+id/key8" style="@style/KeypadButton" android:layout_weight="1" android:text="8" />
+                        <com.google.android.material.button.MaterialButton android:id="@+id/key9" style="@style/KeypadButton" android:layout_weight="1" android:text="9" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="0dp"
+                        android:layout_weight="1"
+                        android:orientation="horizontal">
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/keyClear"
+                            style="@style/KeypadButton"
+                            android:layout_weight="1"
+                            android:text="CLR"
+                            android:textColor="@color/amber_accent"
+                            android:textSize="18sp" />
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/key0"
+                            style="@style/KeypadButton"
+                            android:layout_weight="1"
+                            android:text="0" />
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/keySubmit"
+                            style="@style/KeypadButton"
+                            android:layout_weight="1"
+                            android:text="OK"
+                            android:textSize="18sp"
+                            app:backgroundTint="@color/emerald_ok" />
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- SHAKE UI -->
+            <LinearLayout
+                android:id="@+id/layoutShakeChallenge"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:text="SHAKE PHONE VIGOROUSLY!"
+                    android:textColor="@color/text_primary"
+                    android:textSize="24sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvShakeCount"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="20dp"
+                    android:text="0 / 30"
+                    android:textColor="@color/amber_accent"
+                    android:textSize="54sp"
+                    android:textStyle="bold" />
+
+                <com.google.android.material.progressindicator.LinearProgressIndicator
+                    android:id="@+id/progressShake"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="24dp"
+                    app:indicatorColor="@color/crimson_primary"
+                    app:trackColor="@color/surface_elevated"
+                    app:trackCornerRadius="8dp"
+                    app:trackThickness="16dp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:gravity="center"
+                    android:text="Small taps are ignored. Shake hard to shut off the siren!"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="13sp" />
+            </LinearLayout>
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <!-- Emergency Snooze (only visible when explicitly allowed by user) -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnEmergencySnooze"
+        style="@style/Widget.Material3.Button.OutlinedButton"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:layout_marginTop="12dp"
+        android:text="Emergency Snooze (3 min — 1x left)"
+        android:textColor="@color/amber_accent"
+        android:visibility="gone"
+        app:cornerRadius="14dp"
+        app:strokeColor="@color/amber_accent" />
+</LinearLayout>
